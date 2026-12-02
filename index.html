@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="calc">
+    <input type="text" id="screen" value="0" readonly>
+    <div class="keys">
+      <button class="clear" onclick="clearAll()">C</button>
+      <button onclick="del()">DEL</button>
+      <button onclick="add('%')">%</button>
+      <button class="op" onclick="add('/')">&divide;</button>
+
+      <button onclick="add('7')">7</button>
+      <button onclick="add('8')">8</button>
+      <button onclick="add('9')">9</button>
+      <button class="op" onclick="add('*')">&times;</button>
+
+      <button onclick="add('4')">4</button>
+      <button onclick="add('5')">5</button>
+      <button onclick="add('6')">6</button>
+      <button class="op" onclick="add('-')">-</button>
+
+      <button onclick="add('1')">1</button>
+      <button onclick="add('2')">2</button>
+      <button onclick="add('3')">3</button>
+      <button class="op" onclick="add('+')">+</button>
+
+      <button class="zero" onclick="add('0')">0</button>
+      <button onclick="add('.')">.</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <!-- The calculator design is HTML + CSS. These few lines of JS only do the maths. -->
+  <script>
+    var display = document.getElementById("screen");
+    var text = "";
+
+    function add(value) { text = text + value; display.value = text; }
+    function clearAll() { text = ""; display.value = "0"; }
+    function del() { text = text.slice(0, -1); display.value = text || "0"; }
+
+    function calculate() {
+      try {
+        // % means divide by 100
+        var result = Function("return " + text.replace(/%/g, "/100"))();
+        text = String(result);
+        display.value = text;
+      } catch (e) {
+        display.value = "Error";
+        text = "";
+      }
+    }
+  </script>
+</body>
+</html>
